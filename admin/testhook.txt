@@ -1,0 +1,12 @@
+[
+    {
+        "orderId" : 8000,
+        "statusText" : "Оплачен",
+        "tickets" : [
+            {
+                "userEmail" : "tester@ya.ru",
+                "userName" : "TEST"
+            }
+        ]
+    }
+]

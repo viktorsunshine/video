@@ -1,0 +1,538 @@
+html * {max-height:1000000px;}
+* {-webkit-text-size-adjust: none;margin:0; padding:0;-webkit-box-sizing: border-box;-moz-box-sizing: border-box;box-sizing: border-box; outline:none;}
+html, body {font-family:"OpenSansRegular", Arial, sans-serif; font-size: 14px; }
+li { list-style:none;}
+a img {border:none;}
+a { text-decoration:none; color:inherit; }
+input, button,textarea { outline:none; -moz-appearance:none;-webkit-border-radius: 0; -moz-border-radius: 0; -webkit-appearance: none;}
+textarea { outline:none; }
+input[type=file],
+input[type=file]::-webkit-file-upload-button {cursor: pointer; }
+input[type="submit"] { cursor: pointer;}
+/*.container { max-width:1040px; min-width: 1007px; margin:0 auto;  }*/
+
+#example_length { float: left; }
+#example_length select { padding:0 8px; border:1px solid #DDD; height: 32px; font:14px/16px "OpenSansRegular";
+    letter-spacing:0.5px; min-width: 200px; border-radius: 3px; }
+#example_length select option { padding:2px 8px;}
+#example_filter { float: right; }
+#example_filter input {padding:0 8px; font:14px/16px "OpenSansRegular"; letter-spacing:.5px; border:1px solid #DDD;
+    border-radius:2px; height: 32px; }
+#example_paginate { text-align: left; }
+.input_wrap { font-size: 0; position: relative; padding: 5px 0; }
+.input_wrap > p { font:14px/16px "OpenSansRegular"; margin-bottom: 2px;  }
+.input_wrap input[type="text"],.input_wrap input[type="email"],.input_wrap input[type="password"] {
+    padding:0 8px; font:14px/16px "OpenSansRegular"; letter-spacing:.5px; border:1px solid #DDD;
+    border-radius:2px; height: 32px; }
+.input_wrap textarea {
+    padding:6px 8px; font:14px/16px "OpenSansRegular"; letter-spacing:.5px; border:1px solid #DDD;
+    border-radius:2px;  width: 400px; height: 120px; }
+
+.input_wrap.fluid { display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: flex-start; }
+.input_wrap.fluid input[type="text"],.input_wrap input[type="email"],.input_wrap input[type="password"] {
+    flex:1 0 auto; }
+.input_wrap.disabled input[type="text"],.input_wrap.disabled input[type="email"],.input_wrap.disabled input[type="password"] {
+    background: #EFEFEF; }
+.input_wrap.required input[type="text"],.input_wrap.required input[type="email"],.input_wrap.required input[type="password"] {
+    background: #FAEDEC; border-color: #FA0A42; }
+.input_wrap.fluid input ~ input { flex: 0 0 auto; margin-left: 0; }
+
+.input_wrap button { font:13px/16px "OpenSansSemiBold"; background: #EFEFEF; margin-left: 10px;border:none; border-radius: 3px; height: 32px; padding:0 10px; }
+.input_wrap button:first-child { margin-left: 0; }
+.input_wrap button.success { background: #51A351; color: #FFF; }
+.input_wrap button.disabled { background: #999999;}
+.input_wrap button.error { background: #E51B17; color: #FFF; }
+.input_wrap button.edit { background: #2F96B4; color: #FFF; }
+
+.input_wrap input[type="submit"] { font:13px/16px "OpenSansSemiBold"; background: #EFEFEF; margin-left: 10px;border:none; border-radius: 3px; height: 32px; padding:0 10px; }
+.input_wrap input[type="submit"]:first-child { margin-left: 0; }
+.input_wrap input[type="submit"].success { background: #51A351; color: #FFF; }
+.input_wrap input[type="submit"].disabled { background: #999999;}
+.input_wrap input[type="submit"].error { background: #E51B17; color: #FFF; }
+.input_wrap input[type="submit"].edit { background: #2F96B4; color: #FFF; }
+p a.error { font:13px/16px "OpenSansSemiBold"; display: inline-block; margin-top: 20px;
+    border:none; border-radius: 3px; height: 32px; padding:7px 10px 4px;background: #E51B17; color: #FFF;  }
+.input_wrap label { -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; margin-left: 10px;
+    display: inline-block; cursor: pointer; position: relative; overflow: hidden; font:14px/18px "OpenSansRegular"; }
+.input_wrap label:first-child { margin-left: 0; }
+.input_wrap label.checkbox {  }
+.input_wrap label > input { position: absolute; top: -20px; left: -20px; }
+.input_wrap label.checkbox i { content: ""; width: 15px; height: 15px; box-sizing:border-box; display: inline-block; border-radius: 3px;
+    vertical-align: middle; border:2px solid #DDD; margin-right: 6px; }
+.input_wrap label.checkbox input:checked ~ i { background: url(../img/tick.png) no-repeat 50% 50%; border-color:#51A351;  }
+.input_wrap label.radio {}
+.input_wrap label.radio i {border:2px solid #DDD; border-radius:50%; position: relative; width: 16px; height: 16px; margin-right: 5px; display: inline-block; vertical-align: middle; }
+.input_wrap label.radio input:checked ~ i { background: #51A351; border-color:#51A351;  }
+.input_wrap label.radio input:checked ~ i:after { position: absolute; top: 0; left: 0; right: 0; content:"";
+    border-radius:50%; bottom: 0; margin: auto;  width: 12px; height: 12px; border:2px solid #FFF; display: block;
+    box-sizing: border-box; }
+.input_wrap select { padding:0 8px; border:1px solid #DDD; height: 32px; font:14px/16px "OpenSansRegular";
+    letter-spacing:0.5px; min-width: 200px; border-radius: 3px; }
+.input_wrap select option { padding:2px 8px;}
+
+.input_wrap label.file { font:16px/20px "OpenSansRegular"; border:1px dashed #51A351; border-radius: 4px; padding:10px 20px; }
+.input_wrap label.file input[type="file"] { opacity: 0;  }
+.input_wrap label.file:before { width: 20px; height: 20px; background: url(../img/add_file_icon.png) no-repeat 50% 50% / cover;
+    display: inline-block; vertical-align: middle; content: ""; margin-right: 10px;  }
+
+table thead th,table tfoot th { text-align: left; padding:14px 8px; font:normal 15px/16px "OpenSansSemiBold"; }
+table tbody td {  font: 13px/16px "OpenSansRegular"; }
+
+.send_all { padding:0 0 60px; }
+.add_user,.upload_file { padding:15px 0; }
+.loader_wrapper { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index:100; background: rgba(0,0,0,.8); }
+.loader_inner { display: flex; width: 100%; height: 100%; align-content: center; align-items: center; justify-content: center; }
+.loader { }
+.loader p { font:18px/1.4 "OpenSansSemiBold"; color: #FFF; margin-top: 20px;  }
+
+
+
+
+
+
+
+/* font-family: "OpenSansRegular"; */
+@font-face {
+    font-family: "OpenSansRegular";
+    src: url("../fonts/OpenSansRegular/OpenSansRegular.eot");
+    src: url("../fonts/OpenSansRegular/OpenSansRegular.eot?#iefix")format("embedded-opentype"),
+    url("../fonts/OpenSansRegular/OpenSansRegular.woff") format("woff"),
+    url("../fonts/OpenSansRegular/OpenSansRegular.ttf") format("truetype");
+    font-style: normal;
+    font-weight: normal;
+}
+/* font-family: "OpenSansLight"; */
+@font-face {
+    font-family: "OpenSansLight";
+    src: url("../fonts/OpenSansLight/OpenSansLight.eot");
+    src: url("../fonts/OpenSansLight/OpenSansLight.eot?#iefix")format("embedded-opentype"),
+    url("../fonts/OpenSansLight/OpenSansLight.woff") format("woff"),
+    url("../fonts/OpenSansLight/OpenSansLight.ttf") format("truetype");
+    font-style: normal;
+    font-weight: normal;
+}
+/* font-family: "OpenSansItalic"; */
+@font-face {
+    font-family: "OpenSansItalic";
+    src: url("../fonts/OpenSansItalic/OpenSansItalic.eot");
+    src: url("../fonts/OpenSansItalic/OpenSansItalic.eot?#iefix")format("embedded-opentype"),
+    url("../fonts/OpenSansItalic/OpenSansItalic.woff") format("woff"),
+    url("../fonts/OpenSansItalic/OpenSansItalic.ttf") format("truetype");
+    font-style: normal;
+    font-weight: normal;
+}
+/* font-family: "OpenSansBold"; */
+@font-face {
+    font-family: "OpenSansBold";
+    src: url("../fonts/OpenSansBold/OpenSansBold.eot");
+    src: url("../fonts/OpenSansBold/OpenSansBold.eot?#iefix")format("embedded-opentype"),
+    url("../fonts/OpenSansBold/OpenSansBold.woff") format("woff"),
+    url("../fonts/OpenSansBold/OpenSansBold.ttf") format("truetype");
+    font-style: normal;
+    font-weight: normal;
+}
+/* font-family: "OpenSansExtraBold"; */
+@font-face {
+    font-family: "OpenSansExtraBold";
+    src: url("../fonts/OpenSansExtraBold/OpenSansExtraBold.eot");
+    src: url("../fonts/OpenSansExtraBold/OpenSansExtraBold.eot?#iefix")format("embedded-opentype"),
+    url("../fonts/OpenSansExtraBold/OpenSansExtraBold.woff") format("woff"),
+    url("../fonts/OpenSansExtraBold/OpenSansExtraBold.ttf") format("truetype");
+    font-style: normal;
+    font-weight: normal;
+}
+/* font-family: "OpenSansExtraBoldItalic"; */
+@font-face {
+    font-family: "OpenSansExtraBoldItalic";
+    src: url("../fonts/OpenSansExtraBoldItalic/OpenSansExtraBoldItalic.eot");
+    src: url("../fonts/OpenSansExtraBoldItalic/OpenSansExtraBoldItalic.eot?#iefix")format("embedded-opentype"),
+    url("../fonts/OpenSansExtraBoldItalic/OpenSansExtraBoldItalic.woff") format("woff"),
+    url("../fonts/OpenSansExtraBoldItalic/OpenSansExtraBoldItalic.ttf") format("truetype");
+    font-style: normal;
+    font-weight: normal;
+}
+/* font-family: "OpenSansBoldItalic"; */
+@font-face {
+    font-family: "OpenSansBoldItalic";
+    src: url("../fonts/OpenSansBoldItalic/OpenSansBoldItalic.eot");
+    src: url("../fonts/OpenSansBoldItalic/OpenSansBoldItalic.eot?#iefix")format("embedded-opentype"),
+    url("../fonts/OpenSansBoldItalic/OpenSansBoldItalic.woff") format("woff"),
+    url("../fonts/OpenSansBoldItalic/OpenSansBoldItalic.ttf") format("truetype");
+    font-style: normal;
+    font-weight: normal;
+}
+/* font-family: "OpenSansRegularItalic"; */
+@font-face {
+    font-family: "OpenSansRegularItalic";
+    src: url("../fonts/OpenSansRegularItalic/OpenSansRegularItalic.eot");
+    src: url("../fonts/OpenSansRegularItalic/OpenSansRegularItalic.eot?#iefix")format("embedded-opentype"),
+    url("../fonts/OpenSansRegularItalic/OpenSansRegularItalic.woff") format("woff"),
+    url("../fonts/OpenSansRegularItalic/OpenSansRegularItalic.ttf") format("truetype");
+    font-style: normal;
+    font-weight: normal;
+}
+/* font-family: "OpenSansSemiBold"; */
+@font-face {
+    font-family: "OpenSansSemiBold";
+    src: url("../fonts/OpenSansSemiBold/OpenSansSemiBold.eot");
+    src: url("../fonts/OpenSansSemiBold/OpenSansSemiBold.eot?#iefix")format("embedded-opentype"),
+    url("../fonts/OpenSansSemiBold/OpenSansSemiBold.woff") format("woff"),
+    url("../fonts/OpenSansSemiBold/OpenSansSemiBold.ttf") format("truetype");
+    font-style: normal;
+    font-weight: normal;
+}
+/* font-family: "OpenSansSemiBoldItalic"; */
+@font-face {
+    font-family: "OpenSansSemiBoldItalic";
+    src: url("../fonts/OpenSansSemiBoldItalic/OpenSansSemiBoldItalic.eot");
+    src: url("../fonts/OpenSansSemiBoldItalic/OpenSansSemiBoldItalic.eot?#iefix")format("embedded-opentype"),
+    url("../fonts/OpenSansSemiBoldItalic/OpenSansSemiBoldItalic.woff") format("woff"),
+    url("../fonts/OpenSansSemiBoldItalic/OpenSansSemiBoldItalic.ttf") format("truetype");
+    font-style: normal;
+    font-weight: normal;
+}
+.windows8 {
+    position: relative;
+    width: 54px;
+    height:54px;
+    margin:auto;
+}
+
+.windows8 .wBall {
+    position: absolute;
+    width: 51px;
+    height: 51px;
+    opacity: 0;
+    transform: rotate(225deg);
+    -o-transform: rotate(225deg);
+    -ms-transform: rotate(225deg);
+    -webkit-transform: rotate(225deg);
+    -moz-transform: rotate(225deg);
+    animation: orbit 4.5325s infinite;
+    -o-animation: orbit 4.5325s infinite;
+    -ms-animation: orbit 4.5325s infinite;
+    -webkit-animation: orbit 4.5325s infinite;
+    -moz-animation: orbit 4.5325s infinite;
+}
+
+.windows8 .wBall .wInnerBall{
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    background: rgb(255,255,255);
+    left:0px;
+    top:0px;
+    border-radius: 7px;
+}
+
+.windows8 #wBall_1 {
+    animation-delay: 0.986s;
+    -o-animation-delay: 0.986s;
+    -ms-animation-delay: 0.986s;
+    -webkit-animation-delay: 0.986s;
+    -moz-animation-delay: 0.986s;
+}
+
+.windows8 #wBall_2 {
+    animation-delay: 0.193s;
+    -o-animation-delay: 0.193s;
+    -ms-animation-delay: 0.193s;
+    -webkit-animation-delay: 0.193s;
+    -moz-animation-delay: 0.193s;
+}
+
+.windows8 #wBall_3 {
+    animation-delay: 0.3965s;
+    -o-animation-delay: 0.3965s;
+    -ms-animation-delay: 0.3965s;
+    -webkit-animation-delay: 0.3965s;
+    -moz-animation-delay: 0.3965s;
+}
+
+.windows8 #wBall_4 {
+    animation-delay: 0.5895s;
+    -o-animation-delay: 0.5895s;
+    -ms-animation-delay: 0.5895s;
+    -webkit-animation-delay: 0.5895s;
+    -moz-animation-delay: 0.5895s;
+}
+
+.windows8 #wBall_5 {
+    animation-delay: 0.793s;
+    -o-animation-delay: 0.793s;
+    -ms-animation-delay: 0.793s;
+    -webkit-animation-delay: 0.793s;
+    -moz-animation-delay: 0.793s;
+}
+
+
+
+@keyframes orbit {
+    0% {
+        opacity: 1;
+        z-index:99;
+        transform: rotate(180deg);
+        animation-timing-function: ease-out;
+    }
+
+    7% {
+        opacity: 1;
+        transform: rotate(300deg);
+        animation-timing-function: linear;
+        origin:0%;
+    }
+
+    30% {
+        opacity: 1;
+        transform:rotate(410deg);
+        animation-timing-function: ease-in-out;
+        origin:7%;
+    }
+
+    39% {
+        opacity: 1;
+        transform: rotate(645deg);
+        animation-timing-function: linear;
+        origin:30%;
+    }
+
+    70% {
+        opacity: 1;
+        transform: rotate(770deg);
+        animation-timing-function: ease-out;
+        origin:39%;
+    }
+
+    75% {
+        opacity: 1;
+        transform: rotate(900deg);
+        animation-timing-function: ease-out;
+        origin:70%;
+    }
+
+    76% {
+        opacity: 0;
+        transform:rotate(900deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: rotate(900deg);
+    }
+}
+
+@-o-keyframes orbit {
+    0% {
+        opacity: 1;
+        z-index:99;
+        -o-transform: rotate(180deg);
+        -o-animation-timing-function: ease-out;
+    }
+
+    7% {
+        opacity: 1;
+        -o-transform: rotate(300deg);
+        -o-animation-timing-function: linear;
+        -o-origin:0%;
+    }
+
+    30% {
+        opacity: 1;
+        -o-transform:rotate(410deg);
+        -o-animation-timing-function: ease-in-out;
+        -o-origin:7%;
+    }
+
+    39% {
+        opacity: 1;
+        -o-transform: rotate(645deg);
+        -o-animation-timing-function: linear;
+        -o-origin:30%;
+    }
+
+    70% {
+        opacity: 1;
+        -o-transform: rotate(770deg);
+        -o-animation-timing-function: ease-out;
+        -o-origin:39%;
+    }
+
+    75% {
+        opacity: 1;
+        -o-transform: rotate(900deg);
+        -o-animation-timing-function: ease-out;
+        -o-origin:70%;
+    }
+
+    76% {
+        opacity: 0;
+        -o-transform:rotate(900deg);
+    }
+
+    100% {
+        opacity: 0;
+        -o-transform: rotate(900deg);
+    }
+}
+
+@-ms-keyframes orbit {
+    0% {
+        opacity: 1;
+        z-index:99;
+        -ms-transform: rotate(180deg);
+        -ms-animation-timing-function: ease-out;
+    }
+
+    7% {
+        opacity: 1;
+        -ms-transform: rotate(300deg);
+        -ms-animation-timing-function: linear;
+        -ms-origin:0%;
+    }
+
+    30% {
+        opacity: 1;
+        -ms-transform:rotate(410deg);
+        -ms-animation-timing-function: ease-in-out;
+        -ms-origin:7%;
+    }
+
+    39% {
+        opacity: 1;
+        -ms-transform: rotate(645deg);
+        -ms-animation-timing-function: linear;
+        -ms-origin:30%;
+    }
+
+    70% {
+        opacity: 1;
+        -ms-transform: rotate(770deg);
+        -ms-animation-timing-function: ease-out;
+        -ms-origin:39%;
+    }
+
+    75% {
+        opacity: 1;
+        -ms-transform: rotate(900deg);
+        -ms-animation-timing-function: ease-out;
+        -ms-origin:70%;
+    }
+
+    76% {
+        opacity: 0;
+        -ms-transform:rotate(900deg);
+    }
+
+    100% {
+        opacity: 0;
+        -ms-transform: rotate(900deg);
+    }
+}
+
+@-webkit-keyframes orbit {
+    0% {
+        opacity: 1;
+        z-index:99;
+        -webkit-transform: rotate(180deg);
+        -webkit-animation-timing-function: ease-out;
+    }
+
+    7% {
+        opacity: 1;
+        -webkit-transform: rotate(300deg);
+        -webkit-animation-timing-function: linear;
+        -webkit-origin:0%;
+    }
+
+    30% {
+        opacity: 1;
+        -webkit-transform:rotate(410deg);
+        -webkit-animation-timing-function: ease-in-out;
+        -webkit-origin:7%;
+    }
+
+    39% {
+        opacity: 1;
+        -webkit-transform: rotate(645deg);
+        -webkit-animation-timing-function: linear;
+        -webkit-origin:30%;
+    }
+
+    70% {
+        opacity: 1;
+        -webkit-transform: rotate(770deg);
+        -webkit-animation-timing-function: ease-out;
+        -webkit-origin:39%;
+    }
+
+    75% {
+        opacity: 1;
+        -webkit-transform: rotate(900deg);
+        -webkit-animation-timing-function: ease-out;
+        -webkit-origin:70%;
+    }
+
+    76% {
+        opacity: 0;
+        -webkit-transform:rotate(900deg);
+    }
+
+    100% {
+        opacity: 0;
+        -webkit-transform: rotate(900deg);
+    }
+}
+
+@-moz-keyframes orbit {
+    0% {
+        opacity: 1;
+        z-index:99;
+        -moz-transform: rotate(180deg);
+        -moz-animation-timing-function: ease-out;
+    }
+
+    7% {
+        opacity: 1;
+        -moz-transform: rotate(300deg);
+        -moz-animation-timing-function: linear;
+        -moz-origin:0%;
+    }
+
+    30% {
+        opacity: 1;
+        -moz-transform:rotate(410deg);
+        -moz-animation-timing-function: ease-in-out;
+        -moz-origin:7%;
+    }
+
+    39% {
+        opacity: 1;
+        -moz-transform: rotate(645deg);
+        -moz-animation-timing-function: linear;
+        -moz-origin:30%;
+    }
+
+    70% {
+        opacity: 1;
+        -moz-transform: rotate(770deg);
+        -moz-animation-timing-function: ease-out;
+        -moz-origin:39%;
+    }
+
+    75% {
+        opacity: 1;
+        -moz-transform: rotate(900deg);
+        -moz-animation-timing-function: ease-out;
+        -moz-origin:70%;
+    }
+
+    76% {
+        opacity: 0;
+        -moz-transform:rotate(900deg);
+    }
+
+    100% {
+        opacity: 0;
+        -moz-transform: rotate(900deg);
+    }
+}
